@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "مِرسال — الـ Saved لـ Claude",
+  "short_name": "مِرسال",
+  "version": "2.0.0",
+  "description": "انقل حاجات الـ Saved من فيسبوك لـ Claude: دوسة واحدة تسجّلها وتشيلها من الـ Saved، والملف بيتحفظ في Downloads/fb-saved.",
+  "icons": { "16": "icon16.png", "48": "icon48.png", "128": "icon128.png" },
+  "permissions": ["storage", "downloads"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://*.facebook.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["fonts/*.woff2"],
+      "matches": ["https://*.facebook.com/*"]
+    }
+  ]
+}
